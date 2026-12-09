@@ -1,3 +1,5 @@
+#include <Network.h>
+#include <WiFi.h>
 #include <Arduino.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
@@ -5,6 +7,8 @@
 #include "types.h"
 
 QueueHandle_t telemetryQueue;
+QueueHandle_t displayQueue;
+static SensorTaskParameters sensorParams;
 
 void setup()
 {
@@ -13,6 +17,10 @@ void setup()
   Serial.println("Botting temp and humidity node...");
 
   telemetryQueue = xQueueCreate(10, sizeof(TelemetryPayload));
+  displayQueue = xQueueCreate(1, sizeof(TelemetryPayload));
+
+  sensorParams.networkQueue = telemetryQueue;
+  sensorParams.displayQueue = displayQueue;
 
   if (telemetryQueue == NULL)
   {
@@ -21,9 +29,17 @@ void setup()
       Serial.println("Failed to create telemetry queue");
     }
   }
+  if (displayQueue == NULL)
+  {
+    while (true)
+    {
+      Serial.println("Failed to create display queue");
+    }
+  }
 
-  xTaskCreate(SensorTask, "Sensor Task", 2048, (void *)telemetryQueue, 1, NULL);
-  xTaskCreate(NetworkTask, "Network Task", 4096, (void *)telemetryQueue, 1, NULL);
+  xTaskCreate(SensorTask, "Sensor Task", 2048, (void *)&sensorParams, 1, NULL);
+  xTaskCreate(DisplayTask, "Display Task", 4096, (void *)displayQueue, 1, NULL);
+  xTaskCreate(NetworkTask, "NetTx", 8192, (void *)telemetryQueue, 2, NULL);
 }
 
 void loop()

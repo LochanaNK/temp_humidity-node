@@ -1,5 +1,7 @@
 #pragma once
 #include <Arduino.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/queue.h>
 
 //data structure declaration
 
@@ -9,4 +11,10 @@ struct __attribute__((packed)) TelemetryPayload
     uint32_t timestamp;
     float temperature;
     float humidity;
+};
+
+
+struct SensorTaskParameters{
+    QueueHandle_t networkQueue;
+    QueueHandle_t displayQueue;
 };

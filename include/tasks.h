@@ -1,6 +1,7 @@
 #pragma once
 
-//task declarations
+// task declarations
 
 void SensorTask(void *pvParameters);
 void NetworkTask(void *pvParameters);
+void DisplayTask(void *pvParameters);

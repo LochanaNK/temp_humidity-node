@@ -1,4 +1,5 @@
 #include "types.h"
+#include <Network.h>
 #include <WiFi.h>
 #include "secrets.h"
 
