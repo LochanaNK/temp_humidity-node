@@ -101,3 +101,4 @@ void WeatherTask(void *pvParameters)
             vTaskDelay(pdMS_TO_TICKS(10000));
         }
     }
+}

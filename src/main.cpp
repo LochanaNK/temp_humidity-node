@@ -40,6 +40,7 @@ void setup()
   xTaskCreate(SensorTask, "Sensor Task", 2048, (void *)&sensorParams, 1, NULL);
   xTaskCreate(DisplayTask, "Display Task", 4096, (void *)displayQueue, 1, NULL);
   xTaskCreate(NetworkTask, "NetTx", 8192, (void *)telemetryQueue, 2, NULL);
+  xTaskCreate(WeatherTask, "Weather Task", 8192, (void*)&sensorParams, 1, NULL);
 }
 
 void loop()
