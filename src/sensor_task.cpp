@@ -4,7 +4,7 @@
 
 void SensorTask(void *pvParameters)
 {
-    SensorTaskParameters *params = (SensorTaskParameters *)pvParameters;
+    TelemetryTaskParameters *params = (TelemetryTaskParameters *)pvParameters;
     QueueHandle_t queue = (QueueHandle_t)pvParameters;
 
     TelemetryPayload data = {1, 0, 20.0, 50.0};

@@ -15,7 +15,7 @@ struct __attribute__((packed)) TelemetryPayload
 };
 
 
-struct SensorTaskParameters{
+struct TelemetryTaskParameters{
     QueueHandle_t networkQueue;
     QueueHandle_t displayQueue;
 };

@@ -73,7 +73,7 @@ static bool fetchWeatherAndAqi(float &tempC, float &humidity, uint8_t &aqi)
 
 void WeatherTask(void *pvParameters)
 {
-    SensorTaskParameters *params = (SensorTaskParameters *)pvParameters;
+    TelemetryTaskParameters *params = (TelemetryTaskParameters *)pvParameters;
     TelemetryPayload payload = {1, 0, 0.0f, 0.0f, 0};
 
     while (true)
