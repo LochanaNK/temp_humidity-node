@@ -11,6 +11,7 @@ struct __attribute__((packed)) TelemetryPayload
     uint32_t timestamp;
     float temperature;
     float humidity;
+    uint8_t aqi;
 };
 
 
