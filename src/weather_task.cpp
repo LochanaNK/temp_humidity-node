@@ -10,7 +10,8 @@
 static const char *owm_api_key = OWM_API_KEY;
 static const char *lat = OWM_LAT;
 static const char *lon = OWM_LON;
-static const TickType_t POLL_INTERVAL = 60UL * 60UL * 1000UL;
+static const char *base_url = OWM_BASE_URL;
+static const TickType_t POLL_INTERVAL = 1UL * 60UL * 1000UL;
 
 static bool fetchWeatherAndAqi(float &tempC, float &humidity, uint8_t &aqi)
 {
@@ -24,7 +25,7 @@ static bool fetchWeatherAndAqi(float &tempC, float &humidity, uint8_t &aqi)
     client.setInsecure();
     HTTPClient http;
 
-    String weatherUrl = String(OWM_BASE_URL) + "weather?lat=" + lat + "&lon=" + lon + "&appid=" + owm_api_key;
+    String weatherUrl = String(base_url) + "weather?lat=" + lat + "&lon=" + lon + "&appid=" + owm_api_key;
 
     http.begin(client, weatherUrl);
 
@@ -48,7 +49,7 @@ static bool fetchWeatherAndAqi(float &tempC, float &humidity, uint8_t &aqi)
     tempC = weatherDoc["main"]["temp"] | 0.0f;
     humidity = weatherDoc["main"]["humidity"] | 0.0f;
 
-    String aqiUrl = String(OWM_BASE_URL) + "air_polution?lat=" + lat + "&lon=" + lon + "&appid=" + owm_api_key;
+    String aqiUrl = String(base_url) + "air_pollution?lat=" + lat + "&lon=" + lon + "&appid=" + owm_api_key;
     http.begin(client, aqiUrl);
     int aqiCode = http.GET();
     if (aqiCode != HTTP_CODE_OK)
@@ -78,10 +79,17 @@ void WeatherTask(void *pvParameters)
 
     while (true)
     {
-        if (fetchWeatherAndAqi(payload.temperature, payload.humidity, payload.aqi))
+        float tempC = 0.0f;
+        float humidity = 0.0f;
+        uint8_t aqi = 0;
+
+        if (fetchWeatherAndAqi(tempC, humidity, aqi))
         {
             payload.node_id = 1;
             payload.timestamp = millis();
+            payload.temperature = tempC;
+            payload.humidity = humidity;
+            payload.aqi = aqi;
 
             Serial.printf("[WeatherTask] T: %.1f C | H: %.1f %% | AQI: %d\n", payload.temperature, payload.humidity, payload.aqi);
 
